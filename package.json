@@ -1,0 +1,21 @@
+{
+  "name": "xhs-tkm-dev",
+  "version": "4.1.0",
+  "private": true,
+  "type": "module",
+  "description": "xhs-tkm dev workspace — zero-dependency human-like automation skill",
+  "bin": {
+    "xhs-tkm": "./src/scripts/xhs.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "node tools/check.mjs",
+    "check": "npm run lint && npm test",
+    "test": "node tools/test-runner.mjs tests/unit.test.mjs tests/creator.test.mjs tests/contracts.test.mjs",
+    "validate:artifact": "node tools/validate-artifact.mjs",
+    "build": "node tools/build-release.mjs",
+    "release": "node tools/check.mjs && npm test && node tools/build-release.mjs && node tests/release.mjs"
+  }
+}

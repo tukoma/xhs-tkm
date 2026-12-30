@@ -1,0 +1,27 @@
+# Build output — never commit. Release packages are attached to GitHub Releases
+# (e.g. dist/xhs-tkm-v4.1.0.zip) and rebuilt with `npm run build`.
+dist/
+node_modules/
+
+# Internal / local test & evaluation records — keep outside the public tree
+evals/
+tests/fixtures/local/
+*-results.json
+*.eval.json
+
+# Local workspace, scratch and backups
+workspace/
+.scratch/
+.tmp/
+.backup-*/
+
+# Personal editor / agent / machine state
+.claude/
+.cortexkit/
+.env
+.env.*
+*.log
+
+# OS clutter
+.DS_Store
+Thumbs.db

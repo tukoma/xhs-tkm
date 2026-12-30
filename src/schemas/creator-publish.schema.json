@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xhs-tkm.local/schemas/creator-publish.schema.json",
+  "title": "creator-publish payload (canonical camelCase keys after CLI normalization)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": { "enum": ["image", "video"] },
+    "images": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 18 }
+      ]
+    },
+    "video": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "content": { "type": "string", "minLength": 1 },
+    "tags": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "maxItems": 10 }
+      ]
+    },
+    "atUsers": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 10 }
+      ]
+    },
+    "visibility": { "enum": ["private", "public", "friends", "仅自己可见", "公开可见", "仅互关好友可见", "私密", "公开", "mutual"] },
+    "draft": { "type": "boolean" },
+    "schedule": { "type": "string" },
+    "original": { "type": "boolean" },
+    "contentDeclare": { "enum": ["ai", "aigc", "fictional", "fiction", "ad", "marketing", "source", "笔记含AI合成内容", "虚构演绎，仅供娱乐", "内容包含营销广告", "内容来源声明"] },
+    "dryRun": { "type": "boolean" },
+    "allErrors": { "type": "boolean" },
+    "confirmedPublic": { "type": "boolean" },
+    "allowSensitive": { "type": "boolean" },
+    "allowAdWords": { "type": "boolean" },
+    "space": { "type": "string" }
+  }
+}
